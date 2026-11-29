@@ -21,9 +21,11 @@ export function TaskDetailsPage() {
     if (!taskId) return
     const controller = new AbortController()
     setLoading(true)
+    setError('')
     taskRepository.getById(Number(taskId), controller.signal)
       .then(setTask)
       .catch((requestError: unknown) => {
+        if (requestError instanceof DOMException && requestError.name === 'AbortError') return
         setError(requestError instanceof HttpError ? requestError.message : 'Не вдалося завантажити завдання.')
       })
       .finally(() => {
