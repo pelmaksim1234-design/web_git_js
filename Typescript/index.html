@@ -179,14 +179,16 @@
           <span class="lab__number" aria-hidden="true">11</span>
           <h2>Лабораторна робота №11</h2>
           <p>React Router, форми, валідація та автентифікація.</p>
-          <a class="lab__link" data-lab="11" href="./laba11/dist/index.html">Запустити лабораторну №11</a>
+          <a class="lab__link" data-lab="laba11" href="./laba11/dist/index.html">Запустити лабораторну №11</a>
         </article>
       </section>
     </main>
     <script>
       if (window.location.protocol !== 'file:') {
         document.querySelectorAll('[data-lab]').forEach((link) => {
-          link.href = `./lab${link.dataset.lab}/`
+          link.href = link.dataset.lab === 'laba11'
+            ? './laba11/'
+            : `./lab${link.dataset.lab}/`
         })
       }
     </script>

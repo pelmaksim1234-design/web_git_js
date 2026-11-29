@@ -23,13 +23,16 @@ npm run build
 
 ## Реалізовано
 
-- пагінований GET-список, пошук із debounce та скасування попереднього запиту;
-- GET деталей Task за id із локальним loading/error state;
-- POST створення, PATCH оновлення та DELETE видалення;
-- optimistic update для статусу completed;
-- loading, success, error і empty states;
-- підтвердження видалення;
-- окремі `.env` та `.env.example`;
+- React 19.2.7 та React Router 8 — **Declarative Mode**;
+- маршрути `/tasks`, `/tasks/:taskId`, `/login`, `/profile`;
+- спільний layout із header та навігацією;
+- route param `taskId` та query params для пошуку, статусу й пріоритету;
+- protected route для `/profile`;
+- Auth Context із login, logout, поточним користувачем і відновленням сесії;
+- Login через React Hook Form + Zod;
+- спільний `TaskFormDialog` для create/edit;
+- create/edit/delete лише для авторизованого користувача;
+- централізований `Authorization: Bearer <token>` у HTTP-клієнті;
+- повернення на попередній маршрут після login;
+- NotFound сторінка для 404;
 - SCSS-класи за блоковою BEM-схемою.
-
-Незавершене видалення діє лише в поточній сесії; після перезавантаження збережене завдання повертається до звичайного списку.
