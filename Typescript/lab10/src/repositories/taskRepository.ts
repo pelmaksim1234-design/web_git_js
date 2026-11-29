@@ -19,6 +19,7 @@ type TodosResponse = {
 }
 
 const metadata = new Map<number, Pick<Task, 'description' | 'priority' | 'category'>>()
+const clientCreatedMetadata = new Map<number, Pick<Task, 'createdBy' | 'createdAt'>>()
 
 function toTask(todo: ApiTodo): Task {
   const local = metadata.get(todo.id)
@@ -29,6 +30,8 @@ function toTask(todo: ApiTodo): Task {
     completed: todo.completed,
     priority: local?.priority ?? todo.priority ?? 'medium',
     category: local?.category ?? todo.category ?? 'General',
+    createdBy: clientCreatedMetadata.get(todo.id)?.createdBy ?? 'DummyJSON',
+    createdAt: clientCreatedMetadata.get(todo.id)?.createdAt ?? new Date().toISOString(),
   }
 }
 
@@ -38,6 +41,12 @@ function rememberMetadata(task: TaskInput, id: number) {
     priority: task.priority,
     category: task.category,
   })
+  if (!clientCreatedMetadata.has(id)) {
+    clientCreatedMetadata.set(id, {
+      createdBy: 'Client metadata',
+      createdAt: new Date().toISOString(),
+    })
+  }
 }
 
 export const taskRepository = {

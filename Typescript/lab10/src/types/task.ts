@@ -7,6 +7,8 @@ export type Task = {
   completed: boolean
   priority: Priority
   category: string
+  createdBy: string
+  createdAt: string
 }
 
 export type TaskFilter = 'all' | 'active' | 'completed'

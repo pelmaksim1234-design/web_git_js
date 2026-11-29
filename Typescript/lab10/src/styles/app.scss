@@ -243,3 +243,221 @@
   .app__task-actions { grid-column: 1 / -1; }
   .app__pagination { flex-wrap: wrap; }
 }
+
+.app__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  a,
+  button {
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    color: #50685a;
+    background: #edf4ef;
+    font: inherit;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  a.active { color: #fff; background: #56816e; }
+}
+
+.tasks-page {
+  &__toolbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 160px 160px auto;
+    align-items: end;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  &__toolbar label,
+  .login-page__form label {
+    display: grid;
+    gap: 0.35rem;
+    color: #657188;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  &__toolbar input,
+  &__toolbar select,
+  .login-page__form input,
+  .task-dialog__form input,
+  .task-dialog__form textarea,
+  .task-dialog__form select {
+    width: 100%;
+    border: 1px solid #dce4df;
+    border-radius: 0.55rem;
+    padding: 0.58rem 0.65rem;
+    color: #26344b;
+    background: #fff;
+    font: inherit;
+  }
+
+  &__add {
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: #56816e;
+    font-size: 1.45rem;
+    cursor: pointer;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__task {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid #e3e9e5;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #fff;
+  }
+
+  &__task--completed &__check {
+    border-color: #56816e;
+    background: #56816e;
+  }
+
+  &__check {
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1.5px solid #bdcbbf;
+    border-radius: 0.4rem;
+    color: #fff;
+    background: #fff;
+  }
+
+  &__main {
+    display: grid;
+    gap: 0.25rem;
+    color: inherit;
+    text-decoration: none;
+
+    strong { color: #26344b; }
+    span { color: #7a8595; font-size: 0.75rem; }
+  }
+
+  &__task--completed &__main strong {
+    color: #7b897f;
+    text-decoration: line-through;
+  }
+}
+
+.task-dialog {
+  width: min(480px, 100%);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+
+  h2 { margin: 0 0 1rem; }
+
+  &__form {
+    display: grid;
+    gap: 0.75rem;
+
+    label { display: grid; gap: 0.35rem; color: #657188; font-size: 0.78rem; font-weight: 700; }
+  }
+
+  &__error,
+  .login-page__error { color: #9a4d4d; }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+
+    button {
+      border: 0;
+      border-radius: 0.48rem;
+      padding: 0.55rem 0.75rem;
+      background: #edf4ef;
+      cursor: pointer;
+    }
+  }
+}
+
+.login-page,
+.profile-page,
+.task-details,
+.not-found {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  border: 1px solid #e3e9e5;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+
+  h2 { margin-top: 0; }
+
+  dl { display: grid; gap: 0.5rem; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #edf1ee; padding-top: 0.5rem; }
+  dt { color: #788579; }
+  dd { margin: 0; font-weight: 700; }
+}
+
+.login-page {
+  &__form {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__error {
+    color: #9a4d4d;
+  }
+
+  button,
+  &__form button {
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.65rem 0.8rem;
+    color: #fff;
+    background: #56816e;
+    font-weight: 750;
+  }
+}
+
+.profile-page button,
+.task-details__actions button {
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  color: #50685a;
+  background: #edf4ef;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.task-details {
+  &__actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+}
+
+.not-found {
+  text-align: center;
+
+  a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #50685a;
+  }
+}
+
+@media (max-width: 780px) {
+  .tasks-page__toolbar { grid-template-columns: 1fr 1fr; }
+  .tasks-page__add { justify-self: end; }
+  .app__header { align-items: stretch; }
+  .app__nav { flex-wrap: wrap; }
+}
