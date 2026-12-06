@@ -1,0 +1,67 @@
+export type AppLanguage = 'en' | 'uk'
+
+const translations = {
+  en: {
+    recipes: 'Recipes', favorites: 'Favorites', mealPlan: 'Meal plan', account: 'Account',
+    dark: 'Dark', light: 'Light', personalProfile: 'Personal profile',
+    cookingGoal: 'Cooking goal', savedFavorites: 'Saved favorites', plannedMeals: 'Planned meals',
+    editProfile: 'Edit profile', name: 'Name', goal: 'Cooking goal', save: 'Save profile',
+    profileSaved: 'Profile updated.', weeklyPlan: 'Weekly meal plan', viewPlan: 'Open meal plan',
+    member: 'NOURISH member', accountTitle: 'Your kitchen, all together.',
+    planWithFlavor: 'Plan with flavor', makeEveryMeal: 'Make every meal matter.',
+    homeDescription: 'Discover recipes, save favorites, and build a delicious week in minutes.',
+    exploreRecipes: 'Explore recipes', savedRecipes: 'Saved recipes', mealsPlanned: 'Meals planned',
+    recipeLibrary: 'Recipe library', findFavorite: 'Find your next favorite.', recipesCount: 'recipes',
+    search: 'Search', recipeName: 'Recipe name', cuisine: 'Cuisine', allCuisines: 'All cuisines',
+    sort: 'Sort', nameAZ: 'Name A-Z', highestRating: 'Highest rating', shortestTime: 'Shortest time',
+    noFilters: 'No recipes match these filters.', viewRecipe: 'View recipe',
+    savedCollection: 'Saved collection', favoriteRecipes: 'Your favorite recipes.',
+    noFavorites: 'Save a recipe to build your collection.',
+    loading: 'Loading...', loadError: 'Something went wrong.', empty: 'Nothing found.', retry: 'Try again',
+    backRecipes: 'Back to recipes', minutes: 'minutes', servings: 'servings', rating: 'rating',
+    addMealPlan: 'Add to meal plan', day: 'Day', meal: 'Meal', breakfast: 'Breakfast', lunch: 'Lunch',
+    dinner: 'Dinner', adding: 'Adding...', addToPlan: 'Add to plan',
+    recipeAdded: 'Recipe added to your plan.', ingredients: 'Ingredients', instructions: 'Instructions',
+    weeklyMenu: 'Weekly menu', planDays: 'Plan delicious days.', createMealEntry: 'Create a meal entry',
+    mealName: 'Meal name', familyPasta: 'Family pasta night', addMonday: 'Add to Monday',
+    scheduledMeals: 'Scheduled meals', emptyPlan: 'Your meal plan is empty.', remove: 'Remove',
+    previous: 'Previous', next: 'Next', page: 'Page', of: 'of',
+    nameValidation: 'Name must contain at least 3 characters',
+    notFoundTitle: 'This recipe is off the menu.', returnHome: 'Return home',
+  },
+  uk: {
+    recipes: 'Рецепти', favorites: 'Улюблені', mealPlan: 'План харчування', account: 'Акаунт',
+    dark: 'Темна', light: 'Світла', personalProfile: 'Особистий профіль',
+    cookingGoal: 'Кулінарна мета', savedFavorites: 'Збережені рецепти', plannedMeals: 'Заплановані страви',
+    editProfile: 'Редагувати профіль', name: 'Імʼя', goal: 'Кулінарна мета', save: 'Зберегти профіль',
+    profileSaved: 'Профіль оновлено.', weeklyPlan: 'План харчування на тиждень', viewPlan: 'Відкрити план',
+    member: 'Учасниця NOURISH', accountTitle: 'Твоя кухня в одному місці.',
+    planWithFlavor: 'Плануй із смаком', makeEveryMeal: 'Зроби кожну страву особливою.',
+    homeDescription: 'Знаходь рецепти, зберігай улюблені та складай смачний тиждень за хвилини.',
+    exploreRecipes: 'Знайти рецепти', savedRecipes: 'Збережені рецепти', mealsPlanned: 'Заплановані страви',
+    recipeLibrary: 'Бібліотека рецептів', findFavorite: 'Знайди свій наступний улюблений рецепт.', recipesCount: 'рецептів',
+    search: 'Пошук', recipeName: 'Назва рецепта', cuisine: 'Кухня', allCuisines: 'Усі кухні',
+    sort: 'Сортування', nameAZ: 'Назва А-Я', highestRating: 'Найвищий рейтинг', shortestTime: 'Найкоротший час',
+    noFilters: 'Рецепти за цими фільтрами не знайдено.', viewRecipe: 'Переглянути рецепт',
+    savedCollection: 'Збережена колекція', favoriteRecipes: 'Твої улюблені рецепти.',
+    noFavorites: 'Збережи рецепт, щоб створити свою колекцію.',
+    loading: 'Завантаження...', loadError: 'Щось пішло не так.', empty: 'Нічого не знайдено.', retry: 'Спробувати ще раз',
+    backRecipes: 'Назад до рецептів', minutes: 'хвилин', servings: 'порцій', rating: 'рейтинг',
+    addMealPlan: 'Додати до плану харчування', day: 'День', meal: 'Прийом їжі',
+    breakfast: 'Сніданок', lunch: 'Обід', dinner: 'Вечеря', adding: 'Додавання...',
+    addToPlan: 'Додати до плану', recipeAdded: 'Рецепт додано до твого плану.',
+    ingredients: 'Інгредієнти', instructions: 'Інструкції',
+    weeklyMenu: 'Меню на тиждень', planDays: 'Плануй смачні дні.', createMealEntry: 'Створити запис страви',
+    mealName: 'Назва страви', familyPasta: 'Сімейна паста', addMonday: 'Додати на понеділок',
+    scheduledMeals: 'Заплановані страви', emptyPlan: 'Твій план харчування порожній.', remove: 'Видалити',
+    previous: 'Назад', next: 'Далі', page: 'Сторінка', of: 'з',
+    nameValidation: 'Назва має містити щонайменше 3 символи',
+    notFoundTitle: 'Цього рецепта немає в меню.', returnHome: 'На головну',
+  },
+} as const
+
+export type TranslationKey = keyof typeof translations.en
+
+export function translate(language: AppLanguage, key: TranslationKey): string {
+  return translations[language][key]
+}
