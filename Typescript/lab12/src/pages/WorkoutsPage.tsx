@@ -19,6 +19,22 @@ export function WorkoutsPage() {
   const exercisesQuery = useExercises(language)
   const categoriesQuery = useCategories()
 
+  const categories = useMemo(() => {
+    const available = new Map((categoriesQuery.data ?? []).map((item) => [item.id, item]))
+    for (const exercise of exercisesQuery.data ?? []) {
+      available.set(exercise.category.id, exercise.category)
+    }
+
+    const counts = new Map<string, number>()
+    for (const exercise of exercisesQuery.data ?? []) {
+      counts.set(exercise.category.name, (counts.get(exercise.category.name) ?? 0) + 1)
+    }
+
+    return [...available.values()]
+      .filter((item) => (counts.get(item.name) ?? 0) > 0)
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }, [categoriesQuery.data, exercisesQuery.data])
+
   const filtered = useMemo(() => {
     const items = exercisesQuery.data ?? []
     const query = search.trim().toLowerCase()
@@ -62,6 +78,39 @@ export function WorkoutsPage() {
         <span className="result-count">{filtered.length} {t(language, 'resultExercises')}</span>
       </div>
 
+      <section className="category-browser" aria-labelledby="category-browser-title">
+        <div className="category-browser__heading">
+          <h2 id="category-browser-title">{t(language, 'browseCategories')}</h2>
+          <p>{t(language, 'categoriesDescription')}</p>
+        </div>
+        <div className="category-grid">
+          <button
+            type="button"
+            className={`category-tile${category === 'all' ? ' is-active' : ''}`}
+            aria-pressed={category === 'all'}
+            onClick={() => updateParam('category', 'all')}
+          >
+            <span className="category-tile__name">{t(language, 'allCategories')}</span>
+            <span className="category-tile__count">{exercisesQuery.data?.length ?? 0} {t(language, 'resultExercises')}</span>
+          </button>
+          {categories.map((item) => {
+            const count = exercisesQuery.data?.filter((exercise) => exercise.category.name === item.name).length ?? 0
+            return (
+              <button
+                type="button"
+                key={item.id}
+                className={`category-tile${category === item.name ? ' is-active' : ''}`}
+                aria-pressed={category === item.name}
+                onClick={() => updateParam('category', item.name)}
+              >
+                <span className="category-tile__name">{categoryNames[item.name]?.[language] ?? item.name}</span>
+                <span className="category-tile__count">{count} {t(language, 'resultExercises')}</span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
       <div className="filters" aria-label="Exercise filters">
         <label>
           <span>{t(language, 'search')}</span>
@@ -76,7 +125,7 @@ export function WorkoutsPage() {
           <span>{t(language, 'category')}</span>
           <select value={category} onChange={(event) => updateParam('category', event.target.value)}>
             <option value="all">{t(language, 'allCategories')}</option>
-            {(categoriesQuery.data ?? []).map((item) => (
+            {categories.map((item) => (
               <option key={item.id} value={item.name}>{categoryNames[item.name]?.[language] ?? item.name}</option>
             ))}
           </select>
